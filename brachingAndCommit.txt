@@ -1,0 +1,177 @@
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ giti nit 
+Command 'giti' not found, did you mean:
+  command 'gitui' from snap gitui (v0.27.0)
+  command 'gitu' from snap gitu (v0.39.0)
+  command 'gitit' from deb gitit (0.15.1.1+dfsg-1build2)
+  command 'gita' from deb gita (0.16.6.1-2)
+  command 'git' from deb git (1:2.43.0-1ubuntu7.3)
+  command 'gitg' from deb gitg (44-1)
+  command 'gitk' from deb gitk (1:2.43.0-1ubuntu7.3)
+See 'snap info <snapname>' for additional versions.
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/shresth/Desktop/code/gitPrac/.git/
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ ls -a
+.  ..  .git
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ echo "Hello" > hello.txt
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git add .
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git commit -m "first commit"
+[master (root-commit) 1dc59b2] first commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.txt
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch
+* master
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch -m master main
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch
+* main
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch newbranch
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch
+* main
+  newbranch
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout newbranch 
+Switched to branch 'newbranch'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch
+  main
+* newbranch
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ echo "Namaste" >> hello.txt 
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git status 
+On branch newbranch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout main 
+M	hello.txt
+Switched to branch 'main'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git status 
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout newbranch 
+M	hello.txt
+Switched to branch 'newbranch'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git status 
+On branch newbranch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git add .
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git commit -m "second Commit"
+[newbranch 6191fde] second Commit
+ 1 file changed, 1 insertion(+)
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git status 
+On branch newbranch
+nothing to commit, working tree clean
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout main 
+Switched to branch 'main'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ gti merge newbranch
+Command 'gti' not found, did you mean:
+  command 'gtg' from snap getting-things-gnome (0.6)
+  command 'gmi' from deb lieer (1.6-2)
+  command 'gri' from deb gri (2.12.27-1.1)
+  command 'bti' from deb bti (034-6)
+  command 'gtf' from deb xserver-xorg-core (2:21.1.12-1ubuntu1.5)
+  command 'gtg' from deb gtg (0.6-5)
+  command 'git' from deb git (1:2.43.0-1ubuntu7.3)
+  command 'ti' from deb ticgit (1.0.2.17-2.1)
+  command 'gt' from deb genometools (1.6.5+ds-2)
+  command 'gth' from deb genomethreader (1.7.3+dfsg-8)
+  command 'gsi' from deb gambc (4.9.3-1.2)
+  command 'gt5' from deb gt5 (1.5.0~20111220+bzr29-4)
+See 'snap info <snapname>' for additional versions.
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git merge newbranch
+Updating 1dc59b2..6191fde
+Fast-forward
+ hello.txt | 1 +
+ 1 file changed, 1 insertion(+)
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git branch secondbranch
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout secondbranch 
+Switched to branch 'secondbranch'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ echo "Bye" >> hello.txt 
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+Bye
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git status
+On branch secondbranch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout main 
+M	hello.txt
+Switched to branch 'main'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+Bye
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout secondbranch 
+M	hello.txt
+Switched to branch 'secondbranch'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git add .
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git commit -m "third commit"
+[secondbranch 7ed4471] third commit
+ 1 file changed, 1 insertion(+)
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git status 
+On branch secondbranch
+nothing to commit, working tree clean
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+Bye
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git checkout main 
+Switched to branch 'main'
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ git merge secondbranch 
+Updating 6191fde..7ed4471
+Fast-forward
+ hello.txt | 1 +
+ 1 file changed, 1 insertion(+)
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ cat hello.txt 
+Hello
+Namaste
+Bye
+shresth@shresth-Vivobook-ASUSLaptop-X1502ZA-X1502ZA:~/Desktop/code/gitPrac$ 
+
